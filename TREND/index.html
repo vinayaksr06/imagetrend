@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Portrait — 16:9 Fullscreen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="stage">
+        <canvas id="canvas"></canvas>
+    </main>
+
+    <div id="status" class="status" hidden></div>
+
+    <div id="hud" class="hud">
+        <span class="brand">CODE PORTRAIT</span>
+
+        <select id="fitSelect" aria-label="16:9 Framing">
+            <option value="cover" selected>16:9 Fill Screen</option>
+            <option value="ambient">16:9 Full + Ambient</option>
+            <option value="contain">16:9 Fit (Black)</option>
+        </select>
+
+        <label id="cropFocusWrap" class="range-wrap">
+            <span>Focus</span>
+            <input type="range" id="cropFocus" min="0" max="100" value="35" aria-label="Vertical crop position">
+        </label>
+
+        <select id="modeSelect" aria-label="Animation style">
+            <option value="assemble" selected>Pixel Assemble</option>
+            <option value="rain">Pixel Rain</option>
+            <option value="wave">Center Wave</option>
+        </select>
+
+        <select id="touchSelect" aria-label="Touch interaction style">
+            <option value="ripple" selected>Touch: Water Ripple</option>
+            <option value="glow">Touch: Light Wave</option>
+            <option value="vortex">Touch: Liquid Swirl</option>
+            <option value="scatter">Touch: Soft Scatter</option>
+        </select>
+
+        <select id="pixelSizeSelect" aria-label="Pixel size">
+            <option value="3">3px (Ultra Sharp)</option>
+            <option value="4" selected>4px (Fine Pixels)</option>
+            <option value="5">5px (Small Pixels)</option>
+            <option value="8">8px (Medium)</option>
+            <option value="12">12px (Mosaic)</option>
+        </select>
+
+        <button id="gridToggleBtn" type="button" title="Toggle 1px gap between pixels">Grid: On</button>
+        <button id="replayBtn" type="button">Replay</button>
+
+        <label class="file-btn">
+            Load Photo
+            <input type="file" id="imageInput" accept="image/*">
+        </label>
+
+        <button id="fullscreenBtn" type="button">Fullscreen</button>
+        <button id="hideHudBtn" type="button" title="Toggle controls (H)">Hide UI</button>
+    </div>
+
+    <button id="showHudBtn" class="show-hud-btn" type="button" hidden title="Show controls (H)">Show UI</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
